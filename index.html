@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>华北水利水电大学 · 2026高考志愿填报助手</title>
+<style>
+/* ========== CSS Reset & Variables ========== */
+:root {
+  --primary: #1a5fb4;
+  --primary-light: #3584e4;
+  --primary-dark: #0d3b7a;
+  --reach: #e74c3c;
+  --reach-bg: #fde8e8;
+  --reach-border: #f5c6cb;
+  --match: #f0a030;
+  --match-bg: #fef3e2;
+  --match-border: #fce1b4;
+  --safety: #27ae60;
+  --safety-bg: #e6f9f0;
+  --safety-border: #bcebd3;
+  --bg: #f5f7fa;
+  --card-bg: #ffffff;
+  --text: #2c3e50;
+  --text-secondary: #5a6c7d;
+  --border: #e1e5eb;
+  --shadow: 0 2px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+  --radius: 14px;
+  --radius-sm: 8px;
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ========== Header ========== */
+.header {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--primary-light) 100%);
+  color: #fff;
+  padding: 28px 0 22px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.08) 0%, transparent 60%);
+  animation: headerShine 8s ease-in-out infinite;
+}
+@keyframes headerShine {
+  0%,100% { transform: translate(0,0); }
+  50% { transform: translate(5%, -3%); }
+}
+.header-content { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; padding: 0 20px; }
+.header h1 { font-size: 2rem; font-weight: 700; letter-spacing: 2px; margin-bottom: 4px; }
+.header .subtitle { font-size: 1.05rem; opacity: 0.9; font-weight: 300; }
+.header .badge-row { margin-top: 10px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.header .badge {
+  background: rgba(255,255,255,0.18);
+  backdrop-filter: blur(8px);
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  border: 1px solid rgba(255,255,255,0.25);
+}
+
+/* ========== Input Panel ========== */
+.input-panel {
+  max-width: 780px;
+  margin: -20px auto 24px;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  padding: 28px 32px;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: flex-end;
+}
+.input-group { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 140px; }
+.input-group label { font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); }
+.input-group select, .input-group input {
+  padding: 11px 14px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  font-family: inherit;
+  transition: var(--transition);
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
+}
+.input-group select:focus, .input-group input:focus {
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 3px rgba(53,132,228,0.12);
+}
+.btn-analyze {
+  padding: 12px 32px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+  letter-spacing: 1px;
+  flex-shrink: 0;
+}
+.btn-analyze:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(26,95,180,0.35); }
+.btn-analyze:active { transform: translateY(0); }
+.btn-analyze:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* User rank display */
+.user-rank-display {
+  max-width: 780px;
+  margin: 0 auto 20px;
+  text-align: center;
+  display: none;
+}
+.user-rank-card {
+  display: inline-flex;
+  gap: 24px;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 16px 28px;
+  box-shadow: var(--shadow);
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.user-rank-card .item { text-align: center; }
+.user-rank-card .item .val { font-size: 1.6rem; font-weight: 700; color: var(--primary); }
+.user-rank-card .item .lbl { font-size: 0.78rem; color: var(--text-secondary); }
+.user-rank-card .divider { width: 1px; height: 36px; background: var(--border); }
+
+/* ========== Results Area ========== */
+.results-container {
+  max-width: 1200px;
+  margin: 0 auto 32px;
+  padding: 0 16px;
+  display: none;
+}
+.results-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.results-header h2 { font-size: 1.5rem; font-weight: 700; }
+.results-header p { color: var(--text-secondary); font-size: 0.9rem; margin-top: 4px; }
+
+/* Category tabs */
+.cat-tabs {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.cat-tab {
+  padding: 10px 22px;
+  border-radius: 25px;
+  border: 2px solid var(--border);
+  background: var(--card-bg);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cat-tab:hover { border-color: var(--primary-light); }
+.cat-tab.active { color: #fff; border-color: transparent; }
+.cat-tab.reach.active { background: var(--reach); }
+.cat-tab.match.active { background: var(--match); }
+.cat-tab.safety.active { background: var(--safety); }
+.cat-tab .count { font-size: 0.8rem; opacity: 0.8; }
+
+/* Major grid */
+.major-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+}
+.major-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: var(--transition);
+  border-left: 5px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.major-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.major-card.reach { border-left-color: var(--reach); }
+.major-card.match { border-left-color: var(--match); }
+.major-card.safety { border-left-color: var(--safety); }
+.major-card .card-tag {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+.major-card.reach .card-tag { background: var(--reach-bg); color: var(--reach); }
+.major-card.match .card-tag { background: var(--match-bg); color: var(--match); }
+.major-card.safety .card-tag { background: var(--safety-bg); color: var(--safety); }
+.major-card .card-name { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; padding-right: 50px; }
+.major-card .card-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.82rem; color: var(--text-secondary); }
+.major-card .card-meta span { display: flex; align-items: center; gap: 3px; }
+.major-card .card-ranks { margin-top: 10px; font-size: 0.8rem; color: var(--text-secondary); display: flex; gap: 12px; flex-wrap: wrap; }
+.major-card .card-arrow { float: right; color: var(--primary-light); font-size: 1.2rem; margin-top: 4px; }
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 48px 20px;
+  grid-column: 1 / -1;
+  color: var(--text-secondary);
+}
+.empty-state .icon { font-size: 3rem; margin-bottom: 12px; }
+
+/* ========== Modal ========== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  max-width: 680px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  animation: slideUp 0.3s ease;
+}
+@keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.modal-header {
+  padding: 22px 26px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: sticky;
+  top: 0;
+  background: var(--card-bg);
+  z-index: 1;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.modal-header h3 { font-size: 1.3rem; }
+.modal-close {
+  background: none; border: none; font-size: 1.6rem;
+  cursor: pointer; color: var(--text-secondary);
+  padding: 0 4px; line-height: 1;
+  transition: var(--transition);
+}
+.modal-close:hover { color: var(--reach); }
+.modal-body { padding: 20px 26px 26px; }
+.modal-section { margin-bottom: 20px; }
+.modal-section h4 {
+  font-size: 0.95rem; font-weight: 700; margin-bottom: 8px;
+  display: flex; align-items: center; gap: 6px;
+  color: var(--primary-dark);
+}
+.modal-section .info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+}
+.modal-section .info-item {
+  background: var(--bg);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+}
+.modal-section .info-item .lbl { font-size: 0.75rem; color: var(--text-secondary); }
+.modal-section .info-item .val { font-size: 0.95rem; font-weight: 600; }
+.modal-section p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.7; }
+
+/* ========== Campus Info Section ========== */
+.info-section {
+  max-width: 1200px;
+  margin: 0 auto 32px;
+  padding: 0 16px;
+}
+.info-section h2 { text-align: center; font-size: 1.4rem; margin-bottom: 20px; }
+.campus-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.campus-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  border-top: 4px solid var(--primary);
+}
+.campus-card h3 { font-size: 1.1rem; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+.campus-card .location { font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 10px; }
+.campus-card .highlights { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.7; }
+.campus-card .highlights li { margin-bottom: 4px; }
+.campus-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.campus-badge.longzihu { background: #dbeafe; color: #1e40af; }
+.campus-badge.huayuan { background: #fef3c7; color: #92400e; }
+.campus-badge.jianghuai { background: #d1fae5; color: #065f46; }
+
+/* ========== Footer ========== */
+.footer {
+  background: var(--primary-dark);
+  color: rgba(255,255,255,0.75);
+  text-align: center;
+  padding: 24px 16px;
+  font-size: 0.82rem;
+  line-height: 1.8;
+}
+.footer strong { color: #fff; }
+
+/* ========== Tips Banner ========== */
+.tips-banner {
+  max-width: 1200px;
+  margin: 0 auto 24px;
+  padding: 0 16px;
+}
+.tips-content {
+  background: linear-gradient(135deg, #eff6ff 0%, #fdf2f8 100%);
+  border: 1px solid #dbeafe;
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.tips-content .tip-icon { font-size: 1.5rem; flex-shrink: 0; }
+.tips-content p { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.7; flex: 1; }
+.tips-content p strong { color: var(--reach); }
+
+/* ========== Responsive ========== */
+@media (max-width: 640px) {
+  .header h1 { font-size: 1.4rem; }
+  .input-panel { padding: 20px 16px; flex-direction: column; align-items: stretch; }
+  .major-grid { grid-template-columns: 1fr; }
+  .campus-cards { grid-template-columns: 1fr; }
+  .modal { max-height: 90vh; border-radius: var(--radius) var(--radius) 0 0; margin-top: auto; }
+  .user-rank-card { padding: 12px 16px; gap: 14px; }
+  .user-rank-card .item .val { font-size: 1.3rem; }
+}
+
+/* ========== Scrollbar ========== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #c4c9d0; border-radius: 3px; }
+
+/* ========== Pulse animation for analyze button ========== */
+@keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(26,95,180,0.4); } 50% { box-shadow: 0 0 0 12px rgba(26,95,180,0); } }
+.btn-analyze:not(:disabled) { animation: pulse 2s infinite; }
+
+/* Probability bar */
+.prob-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--border);
+  margin-top: 8px;
+  overflow: hidden;
+}
+.prob-bar .fill { height: 100%; border-radius: 3px; transition: width 0.5s ease; }
+.prob-bar .fill.reach { background: var(--reach); }
+.prob-bar .fill.match { background: var(--match); }
+.prob-bar .fill.safety { background: var(--safety); }
+</style>
+</head>
+<body>
+
+<!-- ==================== HEADER ==================== -->
+<header class="header">
+  <div class="header-content">
+    <h1>🌊 华北水利水电大学</h1>
+    <p class="subtitle">2026年高考志愿填报助手 · 冲稳保智能推荐</p>
+    <div class="badge-row">
+      <span class="badge">📊 近三年真实录取数据</span>
+      <span class="badge">🎯 位次精准匹配</span>
+      <span class="badge">🏫 校区专业详解</span>
+      <span class="badge">💼 就业前景分析</span>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== INPUT PANEL ==================== -->
+<div class="input-panel" id="inputPanel">
+  <div class="input-group">
+    <label>📍 生源省份</label>
+    <select id="provinceSelect">
+      <option value="henan" selected>河南省</option>
+      <option value="hebei">河北省</option>
+      <option value="shandong">山东省</option>
+      <option value="shanxi">山西省</option>
+      <option value="anhui">安徽省</option>
+      <option value="jiangxi">江西省</option>
+      <option value="hubei">湖北省</option>
+      <option value="hunan">湖南省</option>
+      <option value="sichuan">四川省</option>
+      <option value="other">其他省份</option>
+    </select>
+  </div>
+  <div class="input-group">
+    <label>📚 选科类别</label>
+    <select id="subjectType">
+      <option value="physics">物理类（理工）</option>
+      <option value="history">历史类（文史）</option>
+    </select>
+  </div>
+  <div class="input-group">
+    <label>✏️ 高考分数</label>
+    <input type="number" id="scoreInput" placeholder="请输入高考分数" min="200" max="750" autofocus>
+  </div>
+  <button class="btn-analyze" id="btnAnalyze" onclick="analyze()">
+    🔍 开始分析
+  </button>
+</div>
+
+<!-- ==================== USER RANK DISPLAY ==================== -->
+<div class="user-rank-display" id="userRankDisplay">
+  <div class="user-rank-card">
+    <div class="item">
+      <div class="val" id="displayScore">-</div>
+      <div class="lbl">你的分数</div>
+    </div>
+    <div class="divider"></div>
+    <div class="item">
+      <div class="val" id="displayRank">-</div>
+      <div class="lbl">预估全省位次</div>
+    </div>
+    <div class="divider"></div>
+    <div class="item">
+      <div class="val" id="displayLine">-</div>
+      <div class="lbl" id="displayLineLabel">批次线</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TIPS BANNER ==================== -->
+<div class="tips-banner" id="tipsBanner" style="display:none;">
+  <div class="tips-content">
+    <span class="tip-icon">💡</span>
+    <p>
+      <strong>报考建议：</strong>请重点参考<strong>位次</strong>而非分数！每年试题难度不同，分数波动大但位次相对稳定。
+      建议填报<strong>2个冲 + 2个稳 + 2个保</strong>，拉开梯度避免滑档。标注"★"为软件学院专业（四年均在江淮校区），标注"$$"为中外合作办学（学费较高）。
+    </p>
+  </div>
+</div>
+
+<!-- ==================== RESULTS ==================== -->
+<div class="results-container" id="resultsContainer">
+  <div class="results-header">
+    <h2 id="resultsTitle">📋 专业推荐结果</h2>
+    <p id="resultsSubtitle"></p>
+  </div>
+
+  <div class="cat-tabs" id="catTabs">
+    <button class="cat-tab reach active" onclick="switchTab('reach')">
+      🔴 冲一冲 <span class="count" id="countReach">0</span>
+    </button>
+    <button class="cat-tab match" onclick="switchTab('match')">
+      🟡 稳一稳 <span class="count" id="countMatch">0</span>
+    </button>
+    <button class="cat-tab safety" onclick="switchTab('safety')">
+      🟢 保一保 <span class="count" id="countSafety">0</span>
+    </button>
+  </div>
+
+  <div class="major-grid" id="majorGrid"></div>
+</div>
+
+<!-- ==================== CAMPUS INFO ==================== -->
+<div class="info-section" id="campusSection">
+  <h2>🏫 华水三大校区速览</h2>
+  <div class="campus-cards">
+    <div class="campus-card">
+      <h3>🟢 龙子湖校区 <span class="campus-badge longzihu">主校区·郑州郑东新区</span></h3>
+      <p class="location">📍 郑州市金水东路136号 · 🚇 地铁1号线市体育中心站</p>
+      <ul class="highlights">
+        <li>🏫 四个学院：水利学院、水资源学院、数学与统计学院、外国语学院</li>
+        <li>📚 标志性图书馆，郑州最大高校图书馆之一</li>
+        <li>🌊 龙湾湖景观，校园最大（约1780亩），设施最新</li>
+        <li>🛏️ 宿舍：四人间（上床下桌+独卫）&六人间，空调暖气齐全</li>
+      </ul>
+    </div>
+    <div class="campus-card">
+      <h3>🔵 花园校区 <span class="campus-badge huayuan">老校区·郑州金水区</span></h3>
+      <p class="location">📍 郑州市北环路36号 · 🚇 地铁2号线沙门站</p>
+      <ul class="highlights">
+        <li>🏫 六个学院：电气、能动、机械、土木交通、材料、乌拉尔学院</li>
+        <li>🔥 出门300米即夜市，烟火气十足</li>
+        <li>🚇 交通便利，距市中心近</li>
+        <li>🔄 2025年大规模宿舍改造升级，人脸识别门禁</li>
+      </ul>
+    </div>
+    <div class="campus-card">
+      <h3>🟡 江淮校区 <span class="campus-badge jianghuai">新校区·信阳罗山</span></h3>
+      <p class="location">📍 信阳市罗山县龙池大道236号 · 🚌 信阳高铁站乘K1路</p>
+      <ul class="highlights">
+        <li>🏫 书院制管理（清源/善水/智川/慧泉四书院），全新设施</li>
+        <li>⭐ 宿舍全校最好：全四人间、上床下桌、独立卫浴干湿分离、电梯</li>
+        <li>🌿 信阳空气清新，79亩景观水系，环境优美</li>
+        <li>⚠️ 距郑州约300公里，大一新生在此，大二迁回郑州（软件学院除外）</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <strong>⚠ 免责声明</strong><br>
+  本网站数据来源于华北水利水电大学招生网公布的2023-2025年录取数据、河南省教育考试院2026年一分一段表及各权威教育平台公开数据。<br>
+  志愿填报请以<strong>河南省教育考试院</strong>和<strong>华北水利水电大学招生网</strong>官方信息为准。<br>
+  数据整理可能存在疏漏，<strong>仅供参考</strong>。<br><br>
+  🎓 华北水利水电大学学长整理 · 2026年6月 · NCWU ❤️<br>
+  📞 招生咨询：0371-65577818 / 65577819 · 🌐 官网：www.ncwu.edu.cn
+</footer>
+
+<!-- ==================== MAJOR DETAIL MODAL ==================== -->
+<div class="modal-overlay" id="modalOverlay" style="display:none;" onclick="closeModal(event)">
+  <div class="modal" id="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h3 id="modalTitle"></h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+// ==================== DATA ====================
+
+// 一分一段表: 分数 -> 位次
+const scoreRankMap = {
+  physics: {
+    750: 1, 745: 5, 740: 12, 735: 25, 730: 45, 725: 72, 720: 110, 715: 160, 710: 220,
+    705: 300, 700: 48, 695: 120, 690: 250, 685: 400, 680: 600, 676: 918, 675: 1100,
+    670: 1500, 665: 2000, 660: 2800, 655: 3800, 651: 4904, 650: 5500,
+    645: 7200, 640: 9200, 635: 11500, 630: 15500, 625: 18500,
+    620: 21000, 615: 24000, 610: 27500, 605: 31000, 600: 37544,
+    595: 41500, 590: 45500, 585: 49500, 580: 53651,
+    575: 58000, 570: 65000, 565: 72000, 560: 80858,
+    555: 89000, 550: 97000, 545: 105000, 540: 113849,
+    535: 123000, 530: 132000, 525: 142000, 520: 151545,
+    513: 165386, 510: 172000, 505: 182000, 500: 191837,
+    495: 202000, 490: 212000, 485: 222000, 480: 231661,
+    475: 242000, 470: 253000, 465: 264000, 460: 276187,
+    455: 288000, 450: 300000, 445: 312000, 440: 324000,
+    435: 335000, 430: 346000, 425: 354000, 419: 359972,
+    415: 365000, 410: 372000, 400: 385000, 390: 398000, 380: 410000,
+    370: 422000, 360: 434000, 350: 446000
+  },
+  history: {
+    680: 5, 670: 15, 660: 45, 650: 120, 640: 300, 630: 700,
+    620: 1400, 610: 2500, 600: 4922, 595: 6000,
+    590: 7000, 585: 8500, 580: 10627, 575: 12500,
+    570: 14500, 565: 16300, 560: 18302,
+    555: 20800, 550: 23493, 545: 26000,
+    540: 28679, 535: 31000, 534: 33010,
+    530: 36500, 525: 40000, 520: 42556,
+    515: 46500, 510: 49500, 505: 53000, 500: 57764,
+    495: 62000, 490: 65500, 485: 69500, 480: 73500,
+    475: 77500, 470: 81500, 465: 85500, 460: 89500,
+    459: 92756, 455: 93500, 450: 97500, 440: 105000, 430: 112000
+  }
+};
+
+// 批次线
+const cutoffLines = {
+  physics: { ug: { score: 419, rank: 359972 }, special: { score: 513, rank: 165386 } },
+  history: { ug: { score: 459, rank: 92756 }, special: { score: 534, rank: 33010 } }
+};
+
+// 专业数据
+const allMajors = [
+  // ===== 物理类 =====
+  {
+    id: "slsd_syb", name: "水利水电工程(汪胡桢实验班)", subject: "physics",
+    ranks: [null, null, 31705], avgRank: 31705, refScore: 419,
+    campus: "龙子湖校区", college: "水利学院", fee: "5500元/年",
+    tag: "王牌实验班", isElite: true,
+    description: "华北水利水电大学的王牌中的王牌！汪胡桢实验班以我国著名水利专家汪胡桢院士命名，实行小班化、导师制培养，配备最优师资和科研资源。培养具有国际视野的水利水电领域拔尖创新人才。",
+    employment: "毕业生主要进入中国电建、中国能建、三峡集团、黄委会、各省水利厅/设计院等大型央企和事业单位。实验班学生保研率超30%，大量进入清华、武大、河海等名校深造。起薪普遍10-15万/年。",
+    curriculum: "高等数学、理论力学、材料力学、结构力学、水力学、土力学、工程水文学、水利水电规划、水工建筑物、水电站、水利工程施工、BIM技术、水利工程智慧化等。"
+  },
+  {
+    id: "slsd", name: "水利水电工程", subject: "physics",
+    ranks: [37480, 40541, 40609], avgRank: 39543, refScore: 419,
+    campus: "龙子湖校区", college: "水利学院", fee: "5500元/年",
+    tag: "国家级特色专业", isTop: true,
+    description: "华水最核心的王牌专业，国家级特色专业、教育部卓越工程师计划专业，全国排名前列。培养掌握水利水电工程勘测、规划、设计、施工、管理和科研能力的高级工程技术人才。华水前身就是水利部直属院校，水利行业认可度极高。",
+    employment: "就业率常年95%以上！主要去向：中国电建、中国能建、三峡集团、黄委会、长江委、各省水利厅/水务局/设计院。水利行业是国家基建重点，就业稳定、待遇优厚。起薪8-15万/年，考取注册土木工程师(水利水电)后薪资大幅提升。",
+    curriculum: "高等数学、大学物理、理论力学、材料力学、结构力学、水力学、土力学、工程水文学、水利水电规划、水工建筑物、水电站、水利工程施工、工程项目管理、BIM技术应用等。"
+  },
+  {
+    id: "dqgc", name: "电气工程及其自动化", subject: "physics",
+    ranks: [42150, 41509, 41663], avgRank: 41774, refScore: 419,
+    campus: "花园校区", college: "电气工程学院", fee: "5500元/年",
+    tag: "热门工科·就业好",
+    description: "华水最热门的工科专业之一，历年分数在全校名列前茅。培养电力系统、电气装备、自动化控制等领域的高级工程技术人才。国家电网招聘重点专业，就业质量极高。",
+    employment: "毕业生大量进入国家电网、南方电网、五大发电集团（华能、大唐、华电、国电、国电投）、电力设计院、新能源企业等。电网系统稳定、福利好、有编制。起薪10-18万/年。近年新能源行业爆发，电气人才供不应求。",
+    curriculum: "电路原理、模拟/数字电子技术、电机学、电力系统分析、电力电子技术、高电压技术、继电保护、发电厂电气部分、新能源发电技术、智能电网技术等。"
+  },
+  {
+    id: "jsj", name: "计算机科学与技术", subject: "physics",
+    ranks: [42150, 58400, 49305], avgRank: 49951, refScore: 419,
+    campus: "江淮校区(大一)→花园校区", college: "信息工程学院", fee: "5500元/年",
+    tag: "IT热门·竞争激烈",
+    description: "计算机是当前就业市场最热门的专业之一。华水计算机专业培养软硬件兼备的计算机技术人才，侧重水利信息化、智慧水利等特色方向，与学校水利优势深度结合。",
+    employment: "毕业生可进入互联网大厂（BAT、字节、美团等）、软件开发公司、银行IT部门、政府信息中心等。薪资在全校各专业中名列前茅，优秀应届生起薪15-25万/年。也可考公考编。",
+    curriculum: "程序设计基础(C/C++/Python)、数据结构、算法分析、操作系统、计算机网络、数据库系统、软件工程、人工智能、机器学习、水利信息化系统、Web开发技术等。"
+  },
+  {
+    id: "zdh", name: "自动化", subject: "physics",
+    ranks: [53717, 50642, 50521], avgRank: 51626, refScore: 419,
+    campus: "花园校区", college: "电气工程学院", fee: "5500元/年",
+    tag: "控制类核心",
+    description: "自动化是工科中的'万金油'专业，覆盖工业控制、智能制造、机器人等方向。华水自动化与水利水电、电力系统结合紧密，特色明显。",
+    employment: "就业面广：制造业（华为、比亚迪、格力等）、电力系统、自动化设备公司、智能制造企业。近年智能制造和工业互联网蓬勃发展，自动化人才需求旺盛。起薪8-15万/年。",
+    curriculum: "自动控制原理、现代控制理论、过程控制、运动控制、PLC技术、嵌入式系统、传感器与检测技术、工业机器人、智能制造系统等。"
+  },
+  {
+    id: "dzxx", name: "电子信息工程", subject: "physics",
+    ranks: [53717, 60745, 56625], avgRank: 57029, refScore: 419,
+    campus: "江淮校区(大一)→花园校区", college: "信息工程学院", fee: "5500元/年",
+    tag: "电子类热门",
+    description: "电子信息工程是信息产业的核心专业之一，培养具备电子技术和信息系统知识的工程人才。华水侧重嵌入式系统、信号处理等方向。",
+    employment: "通信设备商（华为、中兴）、消费电子（小米、OPPO等）、集成电路企业、运营商（移动/联通/电信）、军工电子研究所等。起薪10-18万/年。芯片行业近年爆发，人才缺口大。",
+    curriculum: "电路分析、信号与系统、数字信号处理、通信原理、电磁场与电磁波、嵌入式系统设计、FPGA开发、物联网技术等。"
+  },
+  {
+    id: "swzy", name: "水文与水资源工程", subject: "physics",
+    ranks: [54865, 61939, 61718], avgRank: 59507, refScore: 419,
+    campus: "龙子湖校区", college: "水资源学院", fee: "5500元/年",
+    tag: "水利类核心",
+    description: "华水传统优势专业，水利类核心专业之一。培养从事水文分析、水资源规划与管理、水环境保护的高级技术人才。行业认可度极高。",
+    employment: "水文局、水利厅/局、水务公司、环保部门、水利设计院、大型水电企业（三峡、华能等）。是考取水文局事业编的主力专业。工作稳定，起薪7-12万/年。",
+    curriculum: "水文学原理、水文预报、水文分析与计算、水资源规划与管理、地下水文学、水环境化学、水文信息采集与处理、地理信息系统(GIS)等。"
+  },
+  {
+    id: "zhny", name: "智慧能源工程", subject: "physics",
+    ranks: [null, 69342, 50521], avgRank: 59931, refScore: 419,
+    campus: "花园校区", college: "电气工程学院", fee: "5500元/年",
+    tag: "新兴能源专业",
+    description: "面向碳中和目标的新兴专业，融合能源、信息、智能技术。培养智慧能源系统设计、运行管理人才。属于新能源+数字化交叉学科，前景广阔。",
+    employment: "新能源企业（光伏/风电/储能）、国家电网能源互联网部门、综合能源服务公司、智慧城市运营商。新能源行业持续爆发，人才供不应求。起薪10-18万/年。",
+    curriculum: "能源互联网技术、分布式能源系统、储能技术、智能电网、电力市场、能源大数据分析、碳中和技术、综合能源系统规划等。"
+  },
+  {
+    id: "sjkx", name: "数据科学与大数据技术", subject: "physics",
+    ranks: [58305, 56189, 65709], avgRank: 60067, refScore: 419,
+    campus: "龙子湖校区", college: "数学与统计学院", fee: "5500元/年",
+    tag: "大数据热门",
+    description: "大数据时代最火专业之一，培养具备数学、统计学和计算机技术的复合型数据人才。华水侧重水利大数据、能源大数据等应用场景。",
+    employment: "互联网公司数据分析师、金融行业量化分析、政府数据治理、企业商业智能(BI)部门。大数据人才缺口大，起薪12-20万/年。",
+    curriculum: "概率论与数理统计、Python数据分析、机器学习、深度学习、大数据平台(Hadoop/Spark)、数据可视化、SQL与NoSQL数据库、最优化方法等。"
+  },
+  {
+    id: "rjgc", name: "软件工程", subject: "physics",
+    ranks: [48277, 73108, 60488], avgRank: 60624, refScore: 419,
+    campus: "江淮校区(大一)→花园校区", college: "信息工程学院", fee: "5500元/年",
+    tag: "CS相关·波动大",
+    description: "培养系统掌握软件设计、开发、测试、项目管理的高级技术人才。华水软件工程专业近年发展迅速，与多家IT企业有实习合作。",
+    employment: "互联网公司（前端/后端/全栈开发）、软件外包企业、银行IT部门、政府信息化部门。薪资较高，起薪12-22万/年。",
+    curriculum: "面向对象程序设计(Java/C++)、数据结构与算法、数据库原理、软件工程、Web开发(Spring/Vue)、移动应用开发、软件测试、DevOps、项目管理等。"
+  },
+  {
+    id: "clgc", name: "车辆工程", subject: "physics",
+    ranks: [null, null, 61718], avgRank: 61718, refScore: 419,
+    campus: "花园校区", college: "机械学院", fee: "5500元/年",
+    tag: "2025新增",
+    description: "2025年新开设专业。培养具备车辆工程领域设计、制造、研发能力的高级技术人才。方向涵盖传统汽车、新能源汽车和智能网联汽车。",
+    employment: "汽车制造企业（比亚迪、宇通、上汽、一汽等）、新能源汽车企业、汽车零部件供应商、车辆检测机构等。新能源汽车行业高速发展，就业前景良好。",
+    curriculum: "机械设计、汽车构造、汽车理论、汽车设计、汽车电子控制技术、新能源汽车技术、智能网联汽车技术、汽车制造工艺学等。"
+  },
+  {
+    id: "znzz", name: "智能制造工程", subject: "physics",
+    ranks: [null, null, 61718], avgRank: 61718, refScore: 419,
+    campus: "花园校区", college: "机械学院", fee: "5500元/年",
+    tag: "2025新增",
+    description: "2025年新开设专业，面向'中国制造2025'战略。培养融合机械、控制、计算机、AI的智能制造复合型人才。",
+    employment: "高端制造企业（华为制造、比亚迪、格力、三一重工等）、工业互联网平台、智能装备供应商、机器人公司。制造业升级大背景下就业前景广阔。",
+    curriculum: "智能制造导论、工业机器人、数字孪生技术、智能生产计划与控制、工业互联网、增材制造(3D打印)、机器视觉、MES系统等。"
+  },
+  {
+    id: "jxsj", name: "机械设计制造及其自动化", subject: "physics",
+    ranks: [68279, 64313, 54059], avgRank: 62217, refScore: 419,
+    campus: "花园校区", college: "机械学院", fee: "5500元/年",
+    tag: "传统工科回暖",
+    description: "华水老牌工科专业，机械是工业之母。培养具备机械设计、制造、自动化综合能力的工程技术人才。近年与智能制造结合，传统工科正在回暖。",
+    employment: "制造业企业（工程机械、汽车制造、家电制造等）、设计院、设备公司。就业面极广，起薪7-12万/年。考取注册机械工程师后含金量高。",
+    curriculum: "机械制图、理论力学、材料力学、机械原理、机械设计、机械制造技术、数控技术、液压与气压传动、CAD/CAM、有限元分析等。"
+  },
+  {
+    id: "nydl_sd", name: "能源与动力工程(水动)", subject: "physics",
+    ranks: [68279, 66810, 60488], avgRank: 65192, refScore: 419,
+    campus: "花园校区", college: "能源与动力工程学院", fee: "5500元/年",
+    tag: "水电特色",
+    description: "华水传统特色专业，侧重水电站动力设备方向，与学校水利优势紧密结合。培养水电厂动力设备设计、运行、维护的高级技术人才。",
+    employment: "水电站、抽水蓄能电站、水电设备制造企业（东方电气、哈电集团等）、电力设计院。水电行业稳定，具有不可替代性。起薪8-13万/年。",
+    curriculum: "工程热力学、流体力学、水轮机原理、水力机组辅助设备、水电站自动化、水电站经济运行、水轮机调节、新能源发电技术等。"
+  },
+  {
+    id: "nydl_rd", name: "能源与动力工程(热动)", subject: "physics",
+    ranks: [null, 64313, 67120], avgRank: 65716, refScore: 419,
+    campus: "花园校区", college: "能源与动力工程学院", fee: "5500元/年",
+    tag: "传统能动",
+    description: "能源动力类经典方向，侧重火电/热电/制冷等热能转换领域。培养热能工程领域的高级技术人才。",
+    employment: "火力发电厂、热力公司、制冷空调企业（格力、美的等）、能源服务公司、设计院。虽然火电占比在下降，但城市供热/制冷需求持续增长。",
+    curriculum: "工程热力学、传热学、锅炉原理、汽轮机原理、热力发电厂、制冷原理与设备、热工测量与自动控制、能源系统工程等。"
+  },
+  {
+    id: "zhsl", name: "智慧水利", subject: "physics",
+    ranks: [68279, 68050, 63025], avgRank: 66451, refScore: 419,
+    campus: "龙子湖校区", college: "水利学院", fee: "5500元/年",
+    tag: "水利类新兴",
+    description: "传统水利+人工智能/大数据的新兴交叉专业。培养掌握现代信息技术，能从事智慧水利系统设计、开发、管理的新型水利人才。顺应水利行业数字化转型大趋势。",
+    employment: "水利信息化企业、智慧水务公司、水利设计院数字化部门、水文水资源监测机构。水利行业正在全面数字化转型，人才缺口大。起薪8-15万/年。",
+    curriculum: "水力学、水文模型、水利工程概论、Python程序设计、数据库技术、GIS开发、遥感技术、物联网技术、水利大数据分析、数字孪生流域等。"
+  },
+  {
+    id: "ckjs", name: "测控技术与仪器", subject: "physics",
+    ranks: [68279, 69342, 63025], avgRank: 66882, refScore: 419,
+    campus: "花园校区", college: "机械学院", fee: "5500元/年",
+    tag: "仪器类",
+    description: "培养掌握测量与控制、仪器仪表设计开发能力的高级技术人才。是工业自动化和智能制造的基础支撑专业，'工业的眼睛'。",
+    employment: "仪器仪表企业、自动化公司、制造业质量检测部门、科研院所、计量检测机构。就业面广，起薪7-12万/年。",
+    curriculum: "传感器技术、自动检测技术、智能仪器设计、虚拟仪器(LabVIEW)、精密测量技术、光电检测技术、误差理论与数据处理等。"
+  },
+  {
+    id: "gkhd", name: "港口航道与海岸工程", subject: "physics",
+    ranks: [68279, 69342, 63025], avgRank: 66882, refScore: 419,
+    campus: "龙子湖校区", college: "水利学院", fee: "5500元/年",
+    tag: "水利类",
+    description: "水利工程的重要分支，培养港口、航道、海岸工程领域的设计、施工、管理人才。中国有1.8万公里海岸线，港航人才需求稳定。",
+    employment: "交通部下属单位、港务局、航道局、港口设计院、中交集团（中国交建）、海洋工程企业。沿海城市就业机会多。起薪8-14万/年。",
+    curriculum: "海岸动力学、港口规划与布置、港口水工建筑物、航道工程、河口海岸演变、海洋工程基础、水利工程施工、水运工程经济等。"
+  },
+  {
+    id: "nysl", name: "农业水利工程", subject: "physics",
+    ranks: [68279, 69342, 63025], avgRank: 66882, refScore: 419,
+    campus: "龙子湖校区", college: "水利学院", fee: "5500元/年",
+    tag: "水利类",
+    description: "水利工程与农业交叉学科，培养从事农田水利、节水灌溉、农村供水等领域的设计、管理人才。国家粮食安全和乡村振兴战略需要大量农田水利人才。",
+    employment: "农业农村局、水务局、灌区管理局、水利设计院、高标准农田建设项目、节水灌溉企业。政策支持力度大，就业稳定。起薪7-11万/年。",
+    curriculum: "农田水利学、节水灌溉技术、水泵及水泵站、土壤学与农作学、地下水利用、水利工程经济、农村供水工程、灌排工程系统分析等。"
+  },
+  {
+    id: "rgzn", name: "人工智能", subject: "physics",
+    ranks: [59482, 83672, 60488], avgRank: 67880, refScore: 419,
+    campus: "江淮校区(大一)→花园校区", college: "信息工程学院", fee: "5500元/年",
+    tag: "AI热门·波动大",
+    description: "面向AI时代的核心专业。培养掌握机器学习、深度学习、计算机视觉、自然语言处理等AI核心技术的高级人才。华水侧重水利+AI、能源+AI等特色应用方向。",
+    employment: "AI企业、互联网大厂AI部门、智能制造企业、金融科技、自动驾驶公司。AI人才是当前薪资最高的方向之一，起薪15-30万/年。",
+    curriculum: "机器学习、深度学习、计算机视觉、自然语言处理、强化学习、Python科学计算、TensorFlow/PyTorch框架、AI伦理、AI+水利应用等。"
+  },
+  {
+    id: "xxjs", name: "信息与计算科学", subject: "physics",
+    ranks: [68279, 65558, 69871], avgRank: 67902, refScore: 419,
+    campus: "龙子湖校区", college: "数学与统计学院", fee: "5500元/年",
+    tag: "数学+计算机",
+    description: "数学与计算机科学的交叉学科，培养具备扎实数学基础和编程能力的数据分析、科学计算人才。数学功底好是后续深造（考研/出国）的重要优势。",
+    employment: "数据分析、算法工程师、金融量化分析、科研院所、IT企业。数学基础好可以转向AI/大数据方向深造。起薪8-15万/年。",
+    curriculum: "数学分析、高等代数、概率统计、数值分析、数学建模、最优化方法、C++/Python程序设计、数据结构、信息论、数据分析方法等。"
+  },
+  {
+    id: "cnkx", name: "储能科学与工程", subject: "physics",
+    ranks: [68279, 69342, 67120], avgRank: 68247, refScore: 419,
+    campus: "花园校区", college: "能源与动力工程学院", fee: "5500元/年",
+    tag: "新能源方向",
+    description: "面向'双碳'目标的新兴专业，聚焦电化学储能（锂电池等）、氢能、压缩空气储能等技术。新能源产业爆发式增长，储能是核心瓶颈和最大风口。",
+    employment: "新能源企业（宁德时代、比亚迪、阳光电源等）、储能系统集成商、电力设计院、新能源汽车企业。行业正处于爆发期，薪资高，起薪12-20万/年。",
+    curriculum: "电化学原理、储能材料、锂电池技术、氢能与燃料电池、储能系统设计、电力电子技术、热管理技术、储能安全技术、新能源政策与经济等。"
+  },
+  {
+    id: "hgch", name: "核工程与核技术", subject: "physics",
+    ranks: [68279, 69342, 67120], avgRank: 68247, refScore: 419,
+    campus: "花园校区", college: "能源与动力工程学院", fee: "5500元/年",
+    tag: "特色工科",
+    description: "培养核能利用、核技术应用领域的高级技术人才。中国核电正在大规模重启和建设，核专业人才极为稀缺。华水侧重核电站运行、核安全等方向。",
+    employment: "中核集团、中广核、国家电投等核电企业，核电站运行/维护/安全岗位。核工业属于国家战略性行业，待遇优厚（起薪12-18万/年），稳定性极高。",
+    curriculum: "原子核物理、核反应堆物理分析、核反应堆热工水力学、核安全与辐射防护、核电站系统与设备、核燃料循环、核电子学、核技术应用等。"
+  },
+  {
+    id: "sxyy", name: "数学与应用数学", subject: "physics",
+    ranks: [68279, 69342, 69871], avgRank: 69164, refScore: 419,
+    campus: "龙子湖校区", college: "数学与统计学院", fee: "5000元/年",
+    tag: "基础学科",
+    description: "培养具备扎实数学理论基础和数学建模能力的人才。数学是科学之母，也是考研跨考的绝佳跳板（数学系转金融/计算机/统计非常受欢迎）。",
+    employment: "教育行业（中小学教师）、金融行业（精算/量化）、数据分析、继续深造（读研）。考研率高，数学背景在多个行业受欢迎。",
+    curriculum: "数学分析、高等代数、概率论与数理统计、常微分方程、复变函数、实变函数、数学建模、Python数据分析、运筹学、金融数学等。"
+  },
+  {
+    id: "txgc", name: "通信工程", subject: "physics",
+    ranks: [59482, 84991, 63025], avgRank: 69166, refScore: 419,
+    campus: "江淮校区(大一)→花园校区", college: "信息工程学院", fee: "5500元/年",
+    tag: "通信类",
+    description: "培养通信系统、通信网络设计开发的高级技术人才。5G/6G时代，通信技术是数字经济的底层基础设施，人才需求持续旺盛。",
+    employment: "通信设备商（华为、中兴、爱立信）、运营商（移动/联通/电信/中国广电）、互联网公司网络部门、军工通信研究所。起薪10-18万/年。",
+    curriculum: "信号与系统、通信原理、数字信号处理、移动通信、光纤通信、卫星通信、计算机网络、5G技术、通信系统仿真等。"
+  },
+  {
+    id: "clcx", name: "材料成型及控制工程", subject: "physics",
+    ranks: [67051, 69342, 74079], avgRank: 70157, refScore: 419,
+    campus: "花园校区", college: "材料学院", fee: "5500元/年",
+    tag: "材料类",
+    description: "培养材料加工成型及模具设计制造的高级技术人才。制造业基础专业，就业面广。",
+    employment: "制造业企业（汽车、家电、电子等）、模具企业、材料加工企业。起薪7-11万/年。",
+    curriculum: "材料科学基础、金属塑性成形、模具设计与制造、焊接技术、铸造工艺、材料成型设备、CAD/CAM/CAE技术等。"
+  },
+  {
+    id: "swgc", name: "水务工程", subject: "physics",
+    ranks: [68279, 69342, 75584], avgRank: 71068, refScore: 419,
+    campus: "龙子湖校区", college: "水资源学院", fee: "5500元/年",
+    tag: "水利类",
+    description: "培养城市水务系统设计、运行管理的人才，涵盖供水、排水、污水处理、水环境治理等方向。城市化进程和海绵城市建设使水务人才需求大增。",
+    employment: "水务局、水务集团、自来水公司、污水处理厂、环保企业、海绵城市建设相关企业。城市水务行业稳定，起薪7-12万/年。",
+    curriculum: "城市水务工程、给水处理、污水处理、给排水管网系统、城市防洪、水资源管理、水环境评价、海绵城市设计、水务信息化等。"
+  },
+  {
+    id: "wjfjs", name: "无机非金属材料工程", subject: "physics",
+    ranks: [67051, 69342, 79867], avgRank: 72086, refScore: 419,
+    campus: "花园校区", college: "材料学院", fee: "5500元/年",
+    tag: "材料类",
+    description: "培养水泥、陶瓷、玻璃、耐火材料等无机非金属材料领域的设计、研发人才。华水侧重土木工程材料方向，与水利/土木行业结合。",
+    employment: "建材企业（水泥、玻璃、陶瓷行业）、混凝土企业、检测机构、建筑公司材料部门。基建材料需求稳定。起薪7-10万/年。",
+    curriculum: "无机材料科学、水泥工艺学、混凝土材料学、陶瓷工艺学、玻璃工艺学、材料性能测试、新型建筑材料等。"
+  },
+  {
+    id: "gczj", name: "工程造价", subject: "physics",
+    ranks: [68279, 69342, 84302], avgRank: 73974, refScore: 419,
+    campus: "花园校区", college: "土木与交通学院", fee: "5000元/年",
+    tag: "管理类",
+    description: "培养建设工程造价管理、投资控制的高级技术管理人才。每个工程项目都需要造价工程师，是建筑行业'钱袋子'的核心管理者。",
+    employment: "造价咨询公司、房地产企业成本部、施工企业商务部门、政府审计部门。可以考取注册造价工程师，含金量极高。起薪7-13万/年。",
+    curriculum: "工程经济学、工程造价管理、工程量清单计价、BIM造价应用、建设工程法规、工程招投标与合同管理、建筑与装饰工程计量计价、安装工程计量计价等。"
+  },
+  {
+    id: "gcgl", name: "工程管理", subject: "physics",
+    ranks: [68279, 69342, 85847], avgRank: 74489, refScore: 419,
+    campus: "花园校区", college: "土木与交通学院", fee: "5000元/年",
+    tag: "管理类",
+    description: "培养具有工程技术和管理能力的复合型人才，从事工程项目管理、房地产开发等工作。工学+管理学交叉学科。",
+    employment: "建筑企业项目管理岗、房地产公司工程部、政府建设管理部门、工程咨询公司。可以考取注册建造师、PMP等。起薪7-12万/年。",
+    curriculum: "工程项目管理、工程经济学、施工组织设计、建设工程法规、房地产开发与经营、BIM技术应用、质量管理、安全管理等。"
+  },
+  {
+    id: "stbcfz", name: "水土保持与荒漠化防治", subject: "physics",
+    ranks: [null, null, 75584], avgRank: 75584, refScore: 419,
+    campus: "龙子湖校区", college: "水资源学院", fee: "5000元/年",
+    tag: "水利+生态",
+    description: "培养水土保持、荒漠化防治与生态修复的高级技术人才。国家生态文明建设和黄河流域生态保护战略需要大量该专业人才。",
+    employment: "水利/林业/环保政府部门、水土保持监测站、水利设计院生态部门、生态修复企业。政策支持强，就业前景向好。起薪6-10万/年。",
+    curriculum: "水土保持原理、荒漠化防治工程、流域生态水文学、土壤侵蚀机理、植被恢复工程、GIS与遥感应用、生态修复技术等。"
+  },
+  {
+    id: "gncl", name: "功能材料", subject: "physics",
+    ranks: [null, null, 79867], avgRank: 79867, refScore: 419,
+    campus: "花园校区", college: "材料学院", fee: "5500元/年",
+    tag: "材料新兴",
+    description: "面向新材料产业的新兴专业，培养功能材料（光电材料、能源材料、生物材料等）设计研发人才。新材料是战略性新兴产业。",
+    employment: "新材料企业、新能源企业、电子材料企业、科研院所。新材料是国家重点发展领域，起薪8-14万/年。",
+    curriculum: "功能材料概论、光电材料、能源材料、纳米材料、材料分析测试方法、材料合成与制备、薄膜技术、计算材料学等。"
+  },
+  {
+    id: "kjx", name: "会计学", subject: "physics",
+    ranks: [58305, 106610, 76951], avgRank: 80622, refScore: 419,
+    campus: "江淮校区(大一)→龙子湖校区", college: "管理与经济学院", fee: "4400元/年",
+    tag: "经管类最热",
+    description: "华水经管类最热门专业。培养具备会计、审计、财务管理能力的高级管理人才。就业方向明确，证书体系完善（初级→中级→CPA）。",
+    employment: "会计师事务所（四大/国内八大）、企业财务部门、银行、税务局、审计局。可以考取注册会计师(CPA)，含金量极高。起薪7-15万/年（视证书和城市）。",
+    curriculum: "基础会计、中级财务会计、成本会计、管理会计、审计学、税法、财务管理、会计信息系统、财务报表分析等。"
+  },
+  {
+    id: "tmgc_yt", name: "土木工程(岩土工程)", subject: "physics",
+    ranks: [68279, 56189, 117829], avgRank: 80765, refScore: 419,
+    campus: "花园校区", college: "土木与交通学院", fee: "5500元/年",
+    tag: "土木类",
+    description: "土木工程的分支方向，侧重地基基础、地下工程、边坡工程等岩土方向。",
+    employment: "勘察设计院、地基基础施工企业、检测机构。起薪7-12万/年。",
+    curriculum: "土力学、岩石力学、基础工程、地基处理、边坡工程、地下工程、岩土工程测试技术等。"
+  },
+  {
+    id: "dlxxkx", name: "地理信息科学", subject: "physics",
+    ranks: [64506, 128582, 87297], avgRank: 93461, refScore: 419,
+    campus: "江淮校区(大一)→花园校区", college: "测绘与地理信息学院", fee: "5500元/年",
+    tag: "地理+信息",
+    description: "培养地理信息系统(GIS)设计开发、遥感数据处理分析的高级技术人才。数字中国、智慧城市建设需要大量GIS人才。",
+    employment: "GIS企业（超图软件、中地数码等）、测绘局/自然资源局、互联网地图(高德/百度)、智慧城市企业。起薪8-14万/年。",
+    curriculum: "地理信息系统原理、遥感原理与应用、GIS设计与开发、空间数据库、WebGIS、卫星导航定位技术、数字测绘、空间分析等。"
+  },
+  {
+    id: "chgc", name: "测绘工程", subject: "physics",
+    ranks: [67051, 128582, 87297], avgRank: 94310, refScore: 419,
+    campus: "江淮校区(大一)→花园校区", college: "测绘与地理信息学院", fee: "5500元/年",
+    tag: "测绘类",
+    description: "培养大地测量、工程测量、摄影测量与遥感等领域的高级技术人才。基建测绘、无人机测绘、自动驾驶高精地图等新兴方向需求旺盛。",
+    employment: "测绘局/自然资源局、测绘地理信息企业、大型施工企业测量部门、无人机企业、自动驾驶地图公司。起薪7-13万/年。",
+    curriculum: "数字地形测量学、大地测量学、工程测量学、摄影测量学、GNSS原理与应用、遥感技术、无人机测绘、三维激光扫描、GIS等。"
+  },
+  {
+    id: "ygkx", name: "遥感科学与技术", subject: "physics",
+    ranks: [68279, 130195, 91732], avgRank: 96735, refScore: 419,
+    campus: "江淮校区(大一)→花园校区", college: "测绘与地理信息学院", fee: "5500元/年",
+    tag: "遥感类",
+    description: "培养卫星遥感、航空遥感、无人机遥感等领域的数据处理与应用人才。遥感是数字中国和智慧城市的重要技术基础。",
+    employment: "航天/遥感企业、自然资源/生态环境监测机构、智慧农业企业、保险遥感理赔、互联网地图公司。起薪8-14万/年。",
+    curriculum: "遥感原理与应用、遥感数字图像处理、摄影测量学、定量遥感、微波遥感、高光谱遥感、遥感编程(Python/GEE)、AI遥感应用等。"
+  },
+  {
+    id: "dzgc", name: "地质工程", subject: "physics",
+    ranks: [68279, 125279, 99681], avgRank: 97746, refScore: 419,
+    campus: "江淮校区(大一)→花园校区", college: "地球科学与工程学院", fee: "5500元/年",
+    tag: "地质类",
+    description: "培养工程地质勘察、地质灾害防治的高级技术人才。大型基础设施建设离不开地质勘察。",
+    employment: "地质勘察院、设计院勘察部门、地质灾害防治机构、矿山企业、隧道/桥梁施工企业。起薪7-12万/年。",
+    curriculum: "工程地质学、水文地质学、岩土力学、地质灾害防治、地质工程勘察、钻探工程、地球物理勘探、遥感地质等。"
+  },
+  {
+    id: "cxgh", name: "城乡规划", subject: "physics",
+    ranks: [67051, null, 133317], avgRank: 100184, refScore: 419,
+    campus: "江淮校区(大一)→花园校区", college: "建筑学院", fee: "5500元/年",
+    tag: "规划类",
+    description: "培养城乡规划设计、城市管理的高级技术人才。五年制本科。国土空间规划体系改革为规划行业带来新机遇。",
+    employment: "规划设计院、自然资源和规划局、房地产公司设计部、城市更新/乡村振兴相关机构。可以考取注册城乡规划师。起薪8-14万/年。",
+    curriculum: "城市规划原理、城市设计、城市道路与交通规划、城市基础设施规划、GIS与城市规划、城市经济学、建筑设计、城市生态与环境规划等。"
+  },
+  {
+    id: "znjz", name: "智能建造", subject: "physics",
+    ranks: [null, 68050, 133317], avgRank: 100683, refScore: 419,
+    campus: "花园校区", college: "土木与交通学院", fee: "5500元/年",
+    tag: "土木+智能",
+    description: "土木工程+智能技术的新兴交叉专业。培养掌握BIM、装配式建筑、建筑机器人等智能建造技术的新型土木人才。建筑行业数字化升级的核心专业。",
+    employment: "智能建造企业、大型建筑企业技术中心、BIM咨询公司、装配式建筑企业、建筑科技公司。行业转型期人才缺口大。起薪8-15万/年。",
+    curriculum: "BIM技术及应用、装配式建筑设计与施工、建筑机器人技术、3D打印建造、物联网与智慧工地、绿色建筑技术、工程项目信息化管理等。"
+  },
+  {
+    id: "yyhx", name: "应用化学", subject: "physics",
+    ranks: [68279, 130195, 107719], avgRank: 102064, refScore: 419,
+    campus: "江淮校区(大一)→花园校区", college: "环境与市政工程学院", fee: "5500元/年",
+    tag: "化学类",
+    description: "培养化学在水处理、环境监测等领域的应用型人才。华水侧重水化学和水处理方向。",
+    employment: "水质检测机构、环保公司、化工企业、自来水公司/污水处理厂化验室。起薪6-10万/年。",
+    curriculum: "无机化学、有机化学、分析化学、物理化学、水化学、仪器分析、环境监测、水处理化学等。"
+  },
+  {
+    id: "jps", name: "给排水科学与工程", subject: "physics",
+    ranks: [68279, 130195, 109314], avgRank: 102596, refScore: 419,
+    campus: "江淮校区(大一)→花园校区", college: "环境与市政工程学院", fee: "5500元/年",
+    tag: "土木类",
+    description: "培养给水处理、污水处理、建筑给排水、市政管网等领域的设计管理人才。城市生命线工程的核心专业。",
+    employment: "建筑设计院给排水部门、水务集团、市政工程设计院、房地产开发企业机电部门。就业稳定，起薪7-12万/年。",
+    curriculum: "水质工程学、给排水管网系统、建筑给排水工程、水泵与水泵站、水处理生物学、水分析化学、给排水工程施工、消防工程等。"
+  },
+  {
+    id: "xfgc", name: "消防工程", subject: "physics",
+    ranks: [67051, 126985, 117829], avgRank: 103955, refScore: 419,
+    campus: "江淮校区(大一)→花园校区", college: "环境与市政工程学院", fee: "5500元/年",
+    tag: "安全类",
+    description: "培养消防安全设计、评估、管理的高级技术人才。城市化进程和消防安全意识提升使消防工程人才需求日益增长。",
+    employment: "消防技术服务机构、建筑设计院消防设计部门、大型企业安全管理部门、应急管理局。可以考取注册消防工程师，含金量高。起薪7-12万/年。",
+    curriculum: "燃烧学、火灾动力学、消防给水工程、建筑防火设计、火灾自动报警系统、自动喷水灭火系统、消防安全管理、性能化防火设计等。"
+  },
+  {
+    id: "hjgc", name: "环境工程", subject: "physics",
+    ranks: [64506, 130195, 117829], avgRank: 104176, refScore: 419,
+    campus: "江淮校区(大一)→花园校区", college: "环境与市政工程学院", fee: "5500元/年",
+    tag: "环境类",
+    description: "培养水污染控制、大气污染控制、固体废物处理等领域的高级技术人才。'双碳'目标和环保政策为环境工程带来持续就业需求。",
+    employment: "环保局/生态环境局、环保企业、设计院环评部门、企业环保部门、第三方检测机构。起薪7-11万/年。",
+    curriculum: "水污染控制工程、大气污染控制工程、固体废物处理与处置、环境监测、环境影响评价、环境微生物学、环境化学、物理性污染控制等。"
+  },
+  {
+    id: "csdxkj", name: "城市地下空间工程", subject: "physics",
+    ranks: [65790, 130195, 117829], avgRank: 104604, refScore: 419,
+    campus: "花园校区", college: "土木与交通学院", fee: "5500元/年",
+    tag: "土木类",
+    description: "培养城市地下空间（地铁、地下综合管廊、地下商业体等）开发利用的高级技术人才。城市地下空间开发是国家新型城镇化重要方向。",
+    employment: "地铁/隧道施工企业、设计院地下工程部门、地下综合管廊运营企业、房地产开发企业。城市轨道交通持续建设，人才需求稳定。",
+    curriculum: "地下空间规划与设计、地下结构工程、隧道工程、基坑工程、地下工程防水、地下工程施工技术、岩土力学等。"
+  },
+  {
+    id: "zndq", name: "智能地球探测", subject: "physics",
+    ranks: [67051, 130195, 117829], avgRank: 105025, refScore: 419,
+    campus: "江淮校区(大一)→花园校区", college: "地球科学与工程学院", fee: "5500元/年",
+    tag: "地质类新兴",
+    description: "地质工程+人工智能的新兴交叉专业。利用AI/大数据技术改造传统地质勘查，面向矿产资源探测、地质灾害预警等应用。",
+    employment: "地质勘查智能化企业、矿产资源部门、地质灾害预警机构、地球物理勘探公司。AI+地质交叉领域人才稀缺。",
+    curriculum: "地球物理学基础、地质学、人工智能导论、机器学习、地球物理数据处理、遥感与GIS、地学大数据分析、探地雷达技术等。"
+  },
+  {
+    id: "jzx", name: "建筑学", subject: "physics",
+    ranks: [67051, 130195, 117829], avgRank: 105025, refScore: 419,
+    campus: "江淮校区(大一)→花园校区", college: "建筑学院", fee: "5500元/年",
+    tag: "建筑类",
+    description: "五年制本科，培养建筑设计、城市设计领域的高级技术人才。需要一定的美术基础（入学后不要求但有助于学习）。建筑行业虽遇冷，但优秀建筑师仍然稀缺。",
+    employment: "建筑设计院、房地产开发公司设计部、室内设计公司、政府规划部门。可以考取注册建筑师（含金量最高工程类证书之一）。起薪8-16万/年。",
+    curriculum: "建筑设计（核心系列课程）、建筑历史、建筑构造、建筑物理、建筑结构、城市设计、建筑美术、计算机辅助设计（CAD/SketchUp/Revit）、绿色建筑等。"
+  },
+  {
+    id: "jzhjny", name: "建筑环境与能源应用工程", subject: "physics",
+    ranks: [68279, 130195, 117829], avgRank: 105434, refScore: 419,
+    campus: "江淮校区(大一)→花园校区", college: "环境与市政工程学院", fee: "5500元/年",
+    tag: "土木类",
+    description: "培养建筑暖通空调(HVAC)、建筑节能、建筑智能化等领域的设计管理人才。俗称'暖通专业'。绿色建筑和双碳目标为该专业带来新机遇。",
+    employment: "建筑设计院暖通部门、暖通设备企业（格力、美的、约克等）、建筑能源管理公司、房地产开发企业机电部门。绿色建筑需求增长带动就业。",
+    curriculum: "工程热力学、传热学、流体力学、暖通空调、建筑冷热源、建筑自动化、建筑节能技术、建筑消防、洁净空调技术等。"
+  },
+  {
+    id: "tmgc", name: "土木工程", subject: "physics",
+    ranks: [68279, 130195, 122973], avgRank: 107149, refScore: 419,
+    campus: "花园校区", college: "土木与交通学院", fee: "5500元/年",
+    tag: "传统工科遇冷",
+    description: "培养建筑工程、道路桥梁工程领域的设计、施工、管理高级技术人才。土木行业近年遇冷，但基建仍是国民经济支柱，长期需求稳定。可以考取注册结构工程师、注册土木工程师等含金量极高的证书。",
+    employment: "建筑企业（中建、中铁、中交等央企）、建筑设计院、房地产开发公司、政府建设管理部门。大型央企岗位稳定、待遇好。起薪7-13万/年。",
+    curriculum: "结构力学、混凝土结构设计、钢结构设计、土力学与地基基础、土木工程施工、工程结构抗震、BIM技术、高层建筑结构等。"
+  },
+  {
+    id: "dsjgl", name: "大数据管理与应用", subject: "physics",
+    ranks: [null, 126985, 93269], avgRank: 110127, refScore: 419,
+    campus: "江淮校区(大一)→龙子湖校区", college: "管理与经济学院", fee: "5000元/年",
+    tag: "管理+数据",
+    description: "管理+大数据的交叉学科，培养利用大数据技术进行商业分析和决策的高级管理人才。大数据时代管理类专业的新方向。",
+    employment: "互联网公司数据分析/运营岗、金融机构数据分析岗、企业管理咨询、商业智能(BI)岗位。起薪8-15万/年。",
+    curriculum: "管理学、Python数据分析、数据库原理、数据仓库与数据挖掘、商业智能、大数据平台(Hadoop)、运营管理、数据可视化等。"
+  },
+  {
+    id: "rjxy_jsj", name: "软件学院-计算机科学与技术", subject: "physics",
+    ranks: [null, 131720, 99681], avgRank: 115700, refScore: 419,
+    campus: "江淮校区(四年均在)", college: "软件学院(省级示范)", fee: "12000元/年",
+    tag: "软件学院★",
+    description: "软件学院计算机专业，培养方向与普通计算机科学与技术相同，但学费更高，四年均在江淮校区。省级示范性软件学院。分数门槛低于普通计算机。",
+    employment: "与普通计算机专业就业方向相同：互联网公司、软件开发企业、IT部门等。起薪10-20万/年。",
+    curriculum: "同计算机科学与技术核心课程，增加更多实践环节和企业实训。"
+  },
+  {
+    id: "dlqldh", name: "道路桥梁与渡河工程", subject: "physics",
+    ranks: [68279, 69342, 225208], avgRank: 120943, refScore: 419,
+    campus: "花园校区", college: "土木与交通学院", fee: "5500元/年",
+    tag: "土木暴跌‼",
+    description: "培养公路、城市道路、桥梁、隧道工程领域的设计、施工、管理人才。⚠ 2025年分数线暴跌至22万+位次，土木类整体遇冷的典型代表。但道路桥梁是刚需基建，中西部仍有大量需求。",
+    employment: "交通规划设计院、路桥施工企业（中交、中铁等）、交通局/公路局。工作条件相对艰苦（需驻工地），但央企岗位薪资较高。",
+    curriculum: "道路勘测设计、路基路面工程、桥梁工程、隧道工程、交通工程学、道路建筑材料、道路施工技术、桥梁抗震等。"
+  },
+  {
+    id: "rjxy_rgzn", name: "软件学院-人工智能", subject: "physics",
+    ranks: [null, 136483, 106110], avgRank: 121296, refScore: 419,
+    campus: "江淮校区(四年均在)", college: "软件学院(省级示范)", fee: "12000元/年",
+    tag: "软件学院★",
+    description: "软件学院人工智能专业，四年均在江淮校区。学费12000元/年，分数门槛低于普通人工智能专业。培养AI开发和应用人才。",
+    employment: "AI企业、互联网公司、智能制造企业AI部门。起薪12-22万/年。",
+    curriculum: "机器学习、深度学习、计算机视觉、Python AI开发、大数据处理等，侧重实践应用。"
+  },
+  {
+    id: "rjxy_rjgc", name: "软件学院-软件工程", subject: "physics",
+    ranks: [null, 136483, 107719], avgRank: 122101, refScore: 419,
+    campus: "江淮校区(四年均在)", college: "软件学院(省级示范)", fee: "12000元/年",
+    tag: "软件学院★",
+    description: "软件学院软件工程专业，四年均在江淮校区。学费12000元/年。分数门槛较低，是分数不够但又想学软件的好选择。",
+    employment: "互联网公司、软件开发企业、IT外包公司。起薪10-18万/年。",
+    curriculum: "Java/Python开发、Web全栈开发、移动端开发、数据库、软件工程、项目管理、企业实训等。"
+  },
+  {
+    id: "jtgc", name: "交通工程", subject: "physics",
+    ranks: [68279, 69342, 229094], avgRank: 122238, refScore: 419,
+    campus: "花园校区", college: "土木与交通学院", fee: "5500元/年",
+    tag: "交通暴跌‼",
+    description: "培养交通规划、交通设计、交通管理与控制的高级技术人才。⚠ 2025年分数线暴跌。但城市交通拥堵治理、智能交通(ITS)方向仍有前景。",
+    employment: "交通规划设计院、交通局、城市交通管理中心、智能交通企业。起薪7-12万/年。",
+    curriculum: "交通工程导论、交通规划、交通设计、交通管理与控制、交通仿真、智能交通系统(ITS)、道路交通安全、交通大数据分析等。"
+  },
+  {
+    id: "jxsj_zw", name: "机械设计制造及其自动化(中外)", subject: "physics",
+    ranks: [null, 136483, 119532], avgRank: 128007, refScore: 419,
+    campus: "花园校区", college: "乌拉尔学院(中俄)", fee: "18000元/年",
+    tag: "中外合作$$",
+    description: "中俄合作办学项目，与俄罗斯乌拉尔联邦大学合作。学费18000元/年。分数门槛低于普通机械专业，但学费较高。毕业可获中俄双学位。",
+    employment: "同普通机械专业，额外具备俄语优势和留学背景。起薪8-15万/年。",
+    curriculum: "同机械设计制造及其自动化核心课程，增加俄语课程和外教课程。"
+  },
+  {
+    id: "rwdlcxgh", name: "人文地理与城乡规划", subject: "physics",
+    ranks: [null, null, 128153], avgRank: 128153, refScore: 419,
+    campus: "江淮校区(大一)→龙子湖校区", college: "管理与经济学院", fee: "5000元/年",
+    tag: "规划类",
+    description: "培养人文地理分析与城乡规划管理能力。偏人文社科方向的规划类专业，与地理信息科学交叉。",
+    employment: "自然资源/规划部门、规划设计院、旅游规划公司、GIS相关企业。起薪6-10万/年。",
+    curriculum: "人文地理学、经济地理学、城市规划原理、GIS应用、区域分析与规划、城市地理学、旅游规划等。"
+  },
+  {
+    id: "nydl_zw", name: "能源与动力工程(中外)", subject: "physics",
+    ranks: [null, null, 142192], avgRank: 142192, refScore: 419,
+    campus: "花园校区", college: "乌拉尔学院(中俄)", fee: "18000元/年",
+    tag: "中外合作$$",
+    description: "中俄合作办学，学费18000元/年。分数门槛较低，毕业可获中俄双学位。",
+    employment: "同普通能动专业，额外具备俄语优势。起薪8-14万/年。",
+    curriculum: "同能源与动力工程核心课程，增加俄语课程。"
+  },
+  {
+    id: "jps_zw", name: "给排水科学与工程(中外)", subject: "physics",
+    ranks: [null, null, 151364], avgRank: 151364, refScore: 419,
+    campus: "花园校区", college: "乌拉尔学院(中俄)", fee: "18000元/年",
+    tag: "中外合作$$",
+    description: "中俄合作办学给排水专业，学费18000元/年。",
+    employment: "同普通给排水专业，额外具备国际视野。起薪7-12万/年。",
+    curriculum: "同给排水科学与工程核心课程，增加俄语课程。"
+  },
+  {
+    id: "chgc_zw", name: "测绘工程(中外)", subject: "physics",
+    ranks: [null, null, 151364], avgRank: 151364, refScore: 419,
+    campus: "花园校区", college: "乌拉尔学院(中俄)", fee: "18000元/年",
+    tag: "中外合作$$",
+    description: "中俄合作办学测绘专业，学费18000元/年。",
+    employment: "同普通测绘专业，额外具备国际背景。起薪7-13万/年。",
+    curriculum: "同测绘工程核心课程，增加俄语课程。"
+  },
+  {
+    id: "dzgc_zw", name: "地质工程(中外)", subject: "physics",
+    ranks: [null, 177930, 142192], avgRank: 160061, refScore: 419,
+    campus: "花园校区", college: "乌拉尔学院(中俄)", fee: "18000元/年",
+    tag: "中外合作$$",
+    description: "中俄合作办学地质工程，学费18000元/年。是分数较低的中外合作项目之一。",
+    employment: "同普通地质工程专业，起薪7-12万/年。",
+    curriculum: "同地质工程核心课程，增加俄语课程。"
+  },
+  {
+    id: "wlgl_zw", name: "物流管理(中外)", subject: "physics",
+    ranks: [null, 214397, 197957], avgRank: 206177, refScore: 419,
+    campus: "花园校区", college: "乌拉尔学院(中俄)", fee: "18000元/年",
+    tag: "中外合作$$",
+    description: "中俄合作办学物流管理，学费18000元/年。是分数门槛最低的中外合作专业之一。",
+    employment: "物流企业、电商物流部门、供应链管理公司。起薪6-10万/年。",
+    curriculum: "物流管理概论、供应链管理、仓储管理、运输管理、物流信息系统、国际贸易等，增加俄语课程。"
+  },
+  {
+    id: "tmgc_zw", name: "土木工程(中外)", subject: "physics",
+    ranks: [null, null, 262290], avgRank: 262290, refScore: 419,
+    campus: "花园校区", college: "乌拉尔学院(中俄)", fee: "18000元/年",
+    tag: "中外合作$$",
+    description: "中俄合作办学土木工程，学费18000元/年。是华水分数线最低的专业之一，适合分数不高的考生'保底'选择。",
+    employment: "同普通土木工程专业。起薪7-12万/年。",
+    curriculum: "同土木工程核心课程，增加俄语课程。"
+  },
+  {
+    id: "jzx_zw", name: "建筑学(中外)", subject: "physics",
+    ranks: [null, null, 283675], avgRank: 283675, refScore: 419,
+    campus: "花园校区", college: "乌拉尔学院(中俄)", fee: "18000元/年",
+    tag: "中外合作$$",
+    description: "中俄合作办学建筑学，五年制，学费18000元/年。是华水分数线最低的专业。适合低分想上华水的考生。",
+    employment: "同普通建筑学专业。起薪8-14万/年。",
+    curriculum: "同建筑学核心课程，增加俄语课程。"
+  },
+
+  // ===== 历史类 =====
+  {
+    id: "fx", name: "法学", subject: "history",
+    ranks: [14301, 20150, 16333], avgRank: 16928, refScore: 459,
+    campus: "江淮校区(大一)→龙子湖校区", college: "法学院", fee: "4400元/年",
+    tag: "文科最热门",
+    description: "华水历史类最热门专业。培养系统掌握法学理论和法律实务的高级法律人才。可以参加法考（司法考试），获得法律职业资格。华水法学在河南省内有一定影响力。",
+    employment: "法院/检察院、律师事务所、企业法务部门、政府法制办、银行合规部门。通过法考后含金量极高。起薪6-15万/年（视去向而定，律所波动大）。",
+    curriculum: "法理学、宪法学、民法学、刑法学、行政法学、经济法学、民事诉讼法学、刑事诉讼法学、国际法学、知识产权法、环境与资源保护法学等。"
+  },
+  {
+    id: "kjx_his", name: "会计学", subject: "history",
+    ranks: [14695, 21553, 16333], avgRank: 17527, refScore: 459,
+    campus: "江淮校区(大一)→龙子湖校区", college: "管理与经济学院", fee: "4400元/年",
+    tag: "经管类热门",
+    description: "华水经管类最热门专业（文理兼收）。培养具备会计、审计、财务管理能力的高级管理人才。就业方向明确，证书体系完善，是文科生最优质的就业选择之一。",
+    employment: "会计师事务所、企业财务部门、银行、税务局、审计局。可以考取注册会计师(CPA)。起薪7-14万/年。",
+    curriculum: "基础会计、中级财务会计、成本会计、管理会计、审计学、税法、财务管理、会计信息系统、财务报表分析等。"
+  },
+  {
+    id: "jzx_his", name: "建筑学(历史类)", subject: "history",
+    ranks: [null, null, 20619], avgRank: 20619, refScore: 459,
+    campus: "江淮校区(大一)→花园校区", college: "建筑学院", fee: "5500元/年",
+    tag: "建筑招收历史类",
+    description: "华水建筑学五年制本科招收历史类考生，是文科生进入工科领域的好机会。建筑学是技术与艺术的结合，文理交叉特色明显。需一定美术基础（不强求入学前有，但有助于学习）。",
+    employment: "建筑设计院、房地产设计部门、室内设计公司。可以考取注册建筑师。起薪7-15万/年。",
+    curriculum: "建筑设计、建筑历史与理论、建筑构造、建筑物理、城市设计、建筑美术、计算机辅助设计、绿色建筑等。"
+  },
+  {
+    id: "scyx", name: "市场营销", subject: "history",
+    ranks: [19380, 24082, 19144], avgRank: 20868, refScore: 459,
+    campus: "江淮校区(大一)→龙子湖校区", college: "管理与经济学院", fee: "4400元/年",
+    tag: "管理类",
+    description: "培养市场营销策划、品牌管理、市场分析等能力的高级管理人才。就业灵活，几乎所有行业都需要市场营销人才。",
+    employment: "快消品企业市场部、互联网公司运营岗、广告/公关公司、房地产营销、车企市场部。起薪6-12万/年。",
+    curriculum: "市场营销学、消费者行为学、品牌管理、市场调查与预测、广告学、网络营销、客户关系管理、商务谈判等。"
+  },
+  {
+    id: "jjx", name: "经济学", subject: "history",
+    ranks: [19380, 22561, null], avgRank: 20970, refScore: 459,
+    campus: "江淮校区(大一)→龙子湖校区", college: "管理与经济学院", fee: "4400元/年",
+    tag: "经济类",
+    description: "培养具备经济分析、经济政策研究能力的人才。理论性强，适合后续考研深造。经济学背景在考公务员时有一定优势。",
+    employment: "银行/证券等金融机构、政府经济部门、研究机构、企业战略部门。考研率高，深造后就业层次显著提升。起薪6-12万/年。",
+    curriculum: "微观经济学、宏观经济学、计量经济学、政治经济学、发展经济学、国际经济学、产业经济学、金融学等。"
+  },
+  {
+    id: "eng", name: "英语", subject: "history",
+    ranks: [19908, 21553, 21636], avgRank: 21032, refScore: 459,
+    campus: "龙子湖校区", college: "外国语学院", fee: "4400元/年",
+    tag: "外语类",
+    description: "培养英语语言和跨文化交际能力。华水英语专业侧重水利科技英语，有行业特色。英语是国际化必备技能，学好英语在任何行业都是加分项。",
+    employment: "教育行业（中小学英语教师/培训机构）、翻译/外贸公司、涉外企业、跨境电商。起薪6-12万/年。建议在校期间考取CATTI翻译证。",
+    curriculum: "综合英语、英语听力、英语口语、英语写作、英美文学、翻译理论与实践、科技英语翻译、跨文化交际、第二外语等。"
+  },
+  {
+    id: "xzgl", name: "行政管理", subject: "history",
+    ranks: [19380, 24648, 19144], avgRank: 21057, refScore: 459,
+    campus: "江淮校区(大一)→龙子湖校区", college: "公共管理学院", fee: "4400元/年",
+    tag: "管理类",
+    description: "培养政府机关、企事业单位行政管理能力的高级管理人才。公务员考试的'对口专业'之一，申论/行测与课程内容高度相关。",
+    employment: "政府机关公务员、事业单位、国企行政岗、企业HR/行政岗。公务员考试对口性强。起薪6-10万/年（公务员另有绩效）。",
+    curriculum: "行政管理学、公共政策学、公共管理学、组织行为学、行政法与行政诉讼法学、公共部门人力资源管理、电子政务、公文写作等。"
+  },
+  {
+    id: "gjmy", name: "国际经济与贸易", subject: "history",
+    ranks: [19908, 24648, 19144], avgRank: 21233, refScore: 459,
+    campus: "江淮校区(大一)→龙子湖校区", college: "管理与经济学院", fee: "4400元/年",
+    tag: "经贸类",
+    description: "培养国际贸易实务和跨国经营管理能力。中国是全球第一大贸易国，外贸人才需求持续。英语能力对该专业至关重要。",
+    employment: "外贸公司、跨境电商企业、有进出口业务的企业、银行国际业务部、海关/商务部门。起薪6-12万/年+提成。",
+    curriculum: "国际贸易理论与政策、国际贸易实务、国际结算、国际商法、外贸函电、国际市场营销、跨国公司管理、跨境电商实务等。"
+  },
+  {
+    id: "wlgl", name: "物流管理", subject: "history",
+    ranks: [19908, 25181, 18650], avgRank: 21246, refScore: 459,
+    campus: "江淮校区(大一)→龙子湖校区", college: "管理与经济学院", fee: "4400元/年",
+    tag: "管理类",
+    description: "培养物流系统规划、供应链管理能力的高级管理人才。电商行业的发展带动了物流管理人才需求的大幅增长。",
+    employment: "物流企业（顺丰、京东物流等）、电商企业物流部门、制造企业供应链部门、港口/机场物流管理。起薪6-11万/年。",
+    curriculum: "物流管理概论、供应链管理、仓储与配送管理、运输管理、物流信息系统、物流成本管理、国际物流、采购管理等。"
+  },
+  {
+    id: "ldshbz", name: "劳动与社会保障", subject: "history",
+    ranks: [19908, 25181, 19144], avgRank: 21411, refScore: 459,
+    campus: "江淮校区(大一)→龙子湖校区", college: "公共管理学院", fee: "4400元/年",
+    tag: "管理类",
+    description: "培养社会保障、人力资源管理等领域的高级管理人才。中国人口老龄化背景下，养老/医疗/失业等社会保障领域专业人才需求日益增长。",
+    employment: "人社局/社保局/民政局等政府部门、社保基金管理机构、企业人力资源部门、养老服务机构。公务员考试对口性较强。起薪6-10万/年。",
+    curriculum: "社会保障学、社会保险学、公共管理学、劳动经济学、人力资源管理、社会救助与社会福利、养老保险与医疗保险、劳动法等。"
+  },
+  {
+    id: "hygjjy", name: "汉语国际教育", subject: "history",
+    ranks: [19908, 22068, 22635], avgRank: 21537, refScore: 459,
+    campus: "龙子湖校区", college: "外国语学院", fee: "4400元/年",
+    tag: "教育类",
+    description: "培养对外汉语教学和中国文化传播能力。随着中国国际影响力提升，全球学习汉语的人数持续增加（孔子学院等）。也可以考取国内中小学语文教师资格证。",
+    employment: "海外孔子学院汉语教师、国际学校中文教师、国内中小学语文教师、语言培训机构、文化传播机构。起薪6-12万/年（海外更高）。",
+    curriculum: "现代汉语、古代汉语、语言学概论、对外汉语教学法、中国文化概论、跨文化交际、第二语言习得理论、中华才艺等。"
+  },
+  {
+    id: "eyu", name: "俄语", subject: "history",
+    ranks: [19380, 24082, 23701], avgRank: 22387, refScore: 459,
+    campus: "龙子湖校区", college: "外国语学院", fee: "4400元/年",
+    tag: "小语种",
+    description: "培养俄语语言和跨文化交际能力。华水有中俄合作办学项目（乌拉尔学院），俄语专业与之协同，有一定特色。但小语种就业面相对较窄，建议辅修经管/法律等第二专业。",
+    employment: "对俄贸易企业、翻译公司、中俄合作项目、旅游行业、教育行业。就业面较窄但竞争也较小。起薪6-10万/年。",
+    curriculum: "基础俄语、高级俄语、俄语视听说、俄语写作、俄罗斯文学、俄汉翻译、科技俄语翻译、俄罗斯文化、第二外语(英语)等。"
+  },
+  {
+    id: "cxgh_his", name: "城乡规划(历史类)", subject: "history",
+    ranks: [null, null, 23123], avgRank: 23123, refScore: 459,
+    campus: "江淮校区(大一)→花园校区", college: "建筑学院", fee: "5500元/年",
+    tag: "规划招收历史类",
+    description: "华水城乡规划招收历史类考生，五年制。是文科生进入规划建筑领域的好机会。国土空间规划改革为行业带来新机遇。",
+    employment: "规划设计院、自然资源和规划局、城市管理部门。可以考取注册城乡规划师。起薪7-13万/年。",
+    curriculum: "城市规划原理、城市设计、区域规划、城市道路与交通、GIS与城市规划、城市经济学、城市社会学、城市生态与环境规划等。"
+  }
+];
+
+// ==================== CORE FUNCTIONS ====================
+
+function getRankFromScore(score, subject) {
+  const map = scoreRankMap[subject];
+  const scores = Object.keys(map).map(Number).sort((a, b) => a - b); // ascending
+  // Exact match
+  if (map[score] !== undefined) return map[score];
+  // Below lowest score
+  if (score < scores[0]) {
+    // Extrapolate: assume each point ≈ 1500 more rank
+    const gap = scores[0] - score;
+    return map[scores[0]] + gap * 1500;
+  }
+  // Above highest score
+  if (score > scores[scores.length - 1]) {
+    return Math.max(1, map[scores[scores.length - 1]]);
+  }
+  // Interpolate between two nearest scores
+  let lower = scores[0], upper = scores[scores.length - 1];
+  for (let i = 0; i < scores.length - 1; i++) {
+    if (score >= scores[i] && score <= scores[i + 1]) {
+      lower = scores[i];
+      upper = scores[i + 1];
+      break;
+    }
+  }
+  const ratio = (score - lower) / (upper - lower);
+  const rankLower = map[lower];
+  const rankUpper = map[upper];
+  return Math.round(rankUpper + (rankLower - rankUpper) * (1 - ratio));
+}
+
+function getBatchLine(rank, subject) {
+  const lines = cutoffLines[subject];
+  if (rank <= lines.special.rank) return { type: '特招线上', name: `特招线(${lines.special.score}分)` };
+  if (rank <= lines.ug.rank) return { type: '本科线上', name: `本科线(${lines.ug.score}分)` };
+  return { type: '本科线下', name: '未达本科线' };
+}
+
+function classifyMajors(userRank, majors) {
+  const reach = [], match = [], safety = [];
+  for (const m of majors) {
+    if (!m.avgRank) continue;
+    const ratio = userRank / m.avgRank;
+    if (userRank > m.avgRank && ratio <= 1.5) {
+      // 冲：user rank worse but within 50%
+      const prob = Math.max(25, Math.round((1.5 - ratio) / 1.0 * 55));
+      reach.push({ ...m, probability: prob });
+    } else if (userRank <= m.avgRank && userRank >= m.avgRank * 0.6) {
+      // 稳：user rank equal or moderately better
+      const prob = Math.min(85, Math.round(50 + (1 - ratio) / 0.4 * 35));
+      match.push({ ...m, probability: prob });
+    } else if (userRank < m.avgRank * 0.6) {
+      // 保：user rank significantly better
+      const prob = Math.min(99, Math.round(85 + (0.6 - ratio) / 0.6 * 14));
+      safety.push({ ...m, probability: prob });
+    }
+  }
+  // Sort: reach by closest rank first, match by probability, safety by probability desc
+  reach.sort((a, b) => Math.abs(a.avgRank - userRank) - Math.abs(b.avgRank - userRank));
+  match.sort((a, b) => b.probability - a.probability);
+  safety.sort((a, b) => b.probability - a.probability);
+  return { reach, match, safety };
+}
+
+// ==================== UI FUNCTIONS ====================
+
+let currentResults = { reach: [], match: [], safety: [] };
+let currentTab = 'reach';
+
+function analyze() {
+  const score = parseInt(document.getElementById('scoreInput').value);
+  const subject = document.getElementById('subjectType').value;
+  const province = document.getElementById('provinceSelect').value;
+
+  if (!score || score < 200 || score > 750) {
+    alert('请输入有效的高考分数（200-750分）');
+    return;
+  }
+
+  if (province !== 'henan') {
+    document.getElementById('resultsContainer').style.display = 'block';
+    document.getElementById('userRankDisplay').style.display = 'block';
+    document.getElementById('tipsBanner').style.display = 'block';
+    document.getElementById('displayScore').textContent = score + '分';
+    document.getElementById('displayRank').textContent = '数据暂缺';
+    document.getElementById('displayLine').textContent = province === 'other' ? '请参考河南数据' : '该省数据建设中';
+    document.getElementById('displayLineLabel').textContent = '提示';
+    document.getElementById('resultsTitle').textContent = '📋 提示';
+    document.getElementById('resultsSubtitle').textContent = '目前仅支持河南省的完整位次数据。其他省份数据正在建设中，敬请期待！';
+    document.getElementById('majorGrid').innerHTML = `
+      <div class="empty-state">
+        <div class="icon">🚧</div>
+        <p><strong>${province === 'henan' ? '' : '该省份数据正在建设中'}</strong></p>
+        <p style="margin-top:8px;">当前网站仅录入河南省2026年一分一段表及近三年专业录取数据。</p>
+        <p>你可以切换到<strong>河南省</strong>查看完整推荐功能。</p>
+      </div>`;
+    document.getElementById('countReach').textContent = '0';
+    document.getElementById('countMatch').textContent = '0';
+    document.getElementById('countSafety').textContent = '0';
+    return;
+  }
+
+  const userRank = getRankFromScore(score, subject);
+  const line = getBatchLine(userRank, subject);
+  const filteredMajors = allMajors.filter(m => m.subject === subject);
+
+  const { reach, match, safety } = classifyMajors(userRank, filteredMajors);
+  currentResults = { reach, match, safety };
+
+  // Update display
+  document.getElementById('userRankDisplay').style.display = 'block';
+  document.getElementById('resultsContainer').style.display = 'block';
+  document.getElementById('tipsBanner').style.display = 'block';
+  document.getElementById('displayScore').textContent = score + '分';
+  document.getElementById('displayRank').textContent = '约' + userRank.toLocaleString() + '名';
+  document.getElementById('displayLine').textContent = line.name;
+  document.getElementById('displayLineLabel').textContent = line.type;
+
+  const subjectName = subject === 'physics' ? '物理类' : '历史类';
+  document.getElementById('resultsTitle').textContent = `📋 ${subjectName}专业推荐结果`;
+  document.getElementById('resultsSubtitle').textContent =
+    `你的位次约 ${userRank.toLocaleString()} 名 · 共匹配 ${reach.length + match.length + safety.length} 个专业`;
+
+  document.getElementById('countReach').textContent = `(${reach.length})`;
+  document.getElementById('countMatch').textContent = `(${match.length})`;
+  document.getElementById('countSafety').textContent = `(${safety.length})`;
+
+  // Default to reach if available, else match, else safety
+  if (reach.length > 0) currentTab = 'reach';
+  else if (match.length > 0) currentTab = 'match';
+  else currentTab = 'safety';
+  switchTab(currentTab);
+
+  // Scroll to results
+  document.getElementById('resultsContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+  document.querySelector(`.cat-tab.${tab}`).classList.add('active');
+  renderMajors(currentResults[tab], tab);
+}
+
+function renderMajors(majors, category) {
+  const grid = document.getElementById('majorGrid');
+  if (!majors.length) {
+    const labels = { reach: '冲一冲', match: '稳一稳', safety: '保一保' };
+    const icons = { reach: '🔴', match: '🟡', safety: '🟢' };
+    grid.innerHTML = `<div class="empty-state">
+      <div class="icon">${icons[category]}</div>
+      <p><strong>该类别暂无匹配专业</strong></p>
+      <p>你的位次与该类别专业不匹配，请查看其他类别</p>
+    </div>`;
+    return;
+  }
+
+  const catLabels = { reach: '冲', match: '稳', safety: '保' };
+  grid.innerHTML = majors.map(m => {
+    const rankHistory = m.ranks.map((r, i) => {
+      const year = 2023 + i;
+      return r ? `${year}年${r.toLocaleString()}名` : `${year}年无数据`;
+    }).filter(Boolean).join(' / ');
+    const probWidth = m.probability || 50;
+    return `
+    <div class="major-card ${category}" onclick="showMajorDetail('${m.id}')">
+      <span class="card-tag">${catLabels[category]} · ${m.probability}%</span>
+      <div class="card-name">${m.name}</div>
+      <div class="card-meta">
+        <span>🏫 ${m.campus.split('(')[0]}</span>
+        <span>📊 均位次 ${(m.avgRank || 0).toLocaleString()}</span>
+        ${m.tag ? `<span>🏷️ ${m.tag}</span>` : ''}
+      </div>
+      <div class="card-ranks">📈 ${rankHistory}</div>
+      <div class="prob-bar"><div class="fill ${category}" style="width:${probWidth}%"></div></div>
+      <span class="card-arrow">→ 点击查看详情</span>
+    </div>`;
+  }).join('');
+}
+
+function showMajorDetail(id) {
+  const m = allMajors.find(x => x.id === id);
+  if (!m) return;
+
+  document.getElementById('modalTitle').textContent = m.name;
+  const rankHistory = m.ranks.map((r, i) => {
+    return r ? `${2023 + i}年：${r.toLocaleString()}名` : `${2023 + i}年：无数据`;
+  }).join('<br>');
+
+  document.getElementById('modalBody').innerHTML = `
+    <div class="modal-section">
+      <h4>📊 录取数据</h4>
+      <div class="info-grid">
+        <div class="info-item">
+          <div class="lbl">近三年平均位次</div>
+          <div class="val">${(m.avgRank || 0).toLocaleString()} 名</div>
+        </div>
+        <div class="info-item">
+          <div class="lbl">2026参考分数</div>
+          <div class="val">约 ${m.refScore} 分以上</div>
+        </div>
+        <div class="info-item">
+          <div class="lbl">所属学院</div>
+          <div class="val">${m.college}</div>
+        </div>
+        <div class="info-item">
+          <div class="lbl">学费标准</div>
+          <div class="val">${m.fee}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <h4>📍 就读校区</h4>
+      <div class="info-item">
+        <div class="lbl">校区安排</div>
+        <div class="val">${m.campus}</div>
+      </div>
+      ${m.campus.includes('江淮校区') && !m.campus.includes('四年均在') ? `
+        <p style="margin-top:8px;">💡 新生第一年在江淮校区（信阳罗山），大二迁回郑州校区。江淮校区宿舍条件为全校最好（全四人间、上床下桌、独立卫浴干湿分离、电梯、24小时热水）。</p>
+      ` : ''}
+      ${m.campus.includes('龙子湖校区') ? `
+        <p style="margin-top:8px;">💡 龙子湖校区是华水主校区，位于郑州郑东新区，校园最大（约1780亩），标志性图书馆，龙湾湖景观，地铁1号线可达。</p>
+      ` : ''}
+      ${m.campus.includes('花园校区') ? `
+        <p style="margin-top:8px;">💡 花园校区位于郑州市金水区北三环内，交通便利（地铁2号线沙门站），出门即夜市，烟火气十足。2025年已进行大规模宿舍改造升级。</p>
+      ` : ''}
+    </div>
+
+    <div class="modal-section">
+      <h4>📝 专业介绍</h4>
+      <p>${m.description}</p>
+    </div>
+
+    <div class="modal-section">
+      <h4>💼 就业前景</h4>
+      <p>${m.employment}</p>
+    </div>
+
+    <div class="modal-section">
+      <h4>📚 主要课程</h4>
+      <p>${m.curriculum}</p>
+    </div>
+
+    <div class="modal-section">
+      <h4>📈 近三年录取位次详情</h4>
+      <p>${rankHistory}</p>
+    </div>
+
+    ${m.tag ? `
+    <div class="modal-section">
+      <h4>🏷️ 标签</h4>
+      <p>${m.tag}</p>
+    </div>` : ''}
+
+    ${m.isTop ? `<p style="color:var(--primary);font-weight:600;margin-top:8px;">⭐ 华水王牌专业，全国排名前列，强烈推荐！</p>` : ''}
+    ${m.isElite ? `<p style="color:var(--primary);font-weight:600;margin-top:8px;">⭐ 实验班实行小班化导师制培养，保研率超30%，科研资源最优！</p>` : ''}
+  `;
+
+  document.getElementById('modalOverlay').style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e && e.target !== document.getElementById('modalOverlay')) return;
+  document.getElementById('modalOverlay').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+// Keyboard shortcuts
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    document.getElementById('modalOverlay').style.display = 'none';
+    document.body.style.overflow = '';
+  }
+  if (e.key === 'Enter' && document.activeElement === document.getElementById('scoreInput')) {
+    analyze();
+  }
+});
+
+// Province change warning
+document.getElementById('provinceSelect').addEventListener('change', function() {
+  if (this.value !== 'henan') {
+    document.getElementById('resultsContainer').style.display = 'block';
+    document.getElementById('userRankDisplay').style.display = 'block';
+    document.getElementById('tipsBanner').style.display = 'block';
+    document.getElementById('displayScore').textContent = '—';
+    document.getElementById('displayRank').textContent = '数据暂缺';
+    document.getElementById('displayLine').textContent = '该省数据建设中';
+    document.getElementById('displayLineLabel').textContent = '提示';
+    document.getElementById('resultsTitle').textContent = '📋 温馨提示';
+    document.getElementById('resultsSubtitle').textContent = '目前仅河南省数据完整，其他省份正在建设中';
+    document.getElementById('majorGrid').innerHTML = `
+      <div class="empty-state">
+        <div class="icon">🚧</div>
+        <p><strong>该省份详细数据正在建设中</strong></p>
+        <p style="margin-top:8px;">当前网站仅录入<strong>河南省2026年一分一段表</strong>及近三年专业录取数据。</p>
+        <p>你可以切换到<strong>河南省</strong>查看完整功能。或参考河南省数据进行大致估算（各省分数线不同，仅供参考）。</p>
+      </div>`;
+    document.getElementById('countReach').textContent = '(0)';
+    document.getElementById('countMatch').textContent = '(0)';
+    document.getElementById('countSafety').textContent = '(0)';
+  }
+});
+
+// Initialize with example
+console.log('🌊 华北水利水电大学 · 2026高考志愿填报助手');
+console.log('📊 数据来源：2023-2025年录取数据 + 2026年河南省一分一段表');
+console.log('✅ 网站已就绪，输入分数开始分析！');
+console.log('💡 提示：选择河南省可获得最完整数据');
+</script>
+</body>
+</html>
